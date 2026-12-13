@@ -1,0 +1,28 @@
+[project]
+name = "trebelge"
+authors = [
+    { name = "Framras AS-Izmir", email = "bilgi@framras.com.tr" }
+]
+description = "TR Revenue Administration eBelge integration of e-invoice, e-waybill, etc for ErpNext"
+requires-python = ">=3.14"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    "erpnext",
+    "saxonche~=13.1",
+    "python-pkcs11~=0.10",
+    "asn1crypto~=1.5",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = { attr = "trebelge.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["trebelge*"]
